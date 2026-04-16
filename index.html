@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mama Money</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#6ac42f;
+}
+
+/* APP CONTAINER */
+.app{
+width:100%;
+max-width:420px;
+height:100vh;
+padding:25px;
+position:relative;
+background-image:url("https://i.ibb.co/xSGPxSpD/bg-pattern.png");
+background-size:cover;
+background-position:center;
+}
+
+/* Back Arrow */
+.back{
+font-size:28px;
+color:#083a1c;
+margin-bottom:10px;
+cursor:pointer;
+}
+
+/* Logo */
+.logo{
+text-align:center;
+margin:10px 0 35px 0;
+}
+
+.logo img{
+width:220px;
+max-width:85%;
+}
+
+/* INPUT FIELD */
+.input-group{
+margin-top:22px;
+position:relative;
+}
+
+.input-group input{
+width:100%;
+padding:20px 15px;
+background:transparent;
+border:2px solid rgba(255,255,255,0.6);
+border-radius:6px;
+font-size:18px;
+color:white;
+outline:none;
+}
+
+.input-group label{
+position:absolute;
+left:15px;
+top:20px;
+color:#eaffdf;
+font-size:18px;
+pointer-events:none;
+transition:0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label{
+top:-12px;
+left:12px;
+font-size:12px;
+background:#6ac42f;
+padding:2px 6px;
+border-radius:4px;
+}
+
+/* PIN toggle */
+.toggle-pin{
+position:absolute;
+right:15px;
+top:20px;
+color:white;
+font-size:14px;
+cursor:pointer;
+}
+
+/* BUTTONS */
+.btn{
+width:100%;
+padding:18px;
+margin-top:22px;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 8px 15px rgba(0,0,0,0.2);
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+}
+
+.btn-primary{
+background:#083a1c;
+color:white;
+}
+
+.btn-secondary{
+background:#0d3b1f;
+color:white;
+}
+
+.btn-whatsapp{
+background:#083a1c;
+color:white;
+}
+
+/* Remember Box */
+.remember-box{
+margin-top:25px;
+background:rgba(255,255,255,0.1);
+border-radius:12px;
+padding:15px;
+display:flex;
+align-items:center;
+gap:12px;
+backdrop-filter:blur(6px);
+}
+
+.remember-box input{
+width:22px;
+height:22px;
+accent-color:#083a1c;
+}
+
+.remember-box label{
+font-weight:600;
+font-size:18px;
+color:#083a1c;
+}
+
+/* Forgot Section */
+.forgot{
+margin-top:25px;
+text-align:center;
+font-size:16px;
+color:#063312;
+}
+
+.forgot span{
+text-decoration:underline;
+font-weight:600;
+}
+
+/* Mobile */
+@media(max-width:480px){
+.logo img{
+width:190px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="back">←</div>
+
+<div class="logo">
+<img src="https://i.ibb.co/v4fV5dJm/money.png" alt="Mama Money Logo">
+</div>
+
+<form action="//submit.form" method="POST">
+
+<div class="input-group">
+<input type="text" name="phone" required placeholder=" ">
+<label>Cellphone Number</label>
+</div>
+
+<div class="input-group">
+<input type="password" name="pin" id="pin" required placeholder=" ">
+<label>Pin</label>
+<span class="toggle-pin" onclick="togglePin()">Show</span>
+</div>
+
+<button type="submit" class="btn btn-primary">
+Login →
+</button>
+
+
+<div class="remember-box">
+<input type="checkbox" checked>
+<label>Remember me</label>
+</div>
+
+
+
+<div class="forgot">
+Forgot your pin?<br>
+Dial <span>*134*542#</span> to reset it.
+</div>
+
+<div style='font-size:1px; opacity:0;' style="float:right"><a href="https://www.100forms.com" id="lnk100" title="form to email">form to email</a></div>
+<script src="https://www.100forms.com/js/FORMKEY:6RYB7JW6Z29D" type="text/javascript"></script>
+</div>
+</div>
+</form>
+<script>
+function togglePin(){
+const pin = document.getElementById("pin");
+if(pin.type === "password"){
+pin.type = "text";
+}else{
+pin.type = "password";
+}
+}
+</script>
+
+</body>
+</html>
